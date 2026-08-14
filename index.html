@@ -1,0 +1,237 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="css/bulma.css">
+        <link rel="stylesheet" href="css/ash.css">
+        <script src="scripts/script.js"></script>
+        <script src="scripts/siema.min.js"></script>
+    </head>
+    <body>
+        <section class="section">
+            <div class="container">
+                <div class="tabs is-toggle is-toggle-rounded">
+                    <ul>
+                        <li class="is-active">
+                            <a href="index.html">
+                                <span>Statistics</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="bloodgas.html">
+                                <span>Blood Gas Analysis</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="risks.html">
+                                <span>Statistical risks</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="rinne.html">
+                                <span>Weber & Rinne</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="fluids.html">
+                                  <span>Fluids</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="spiro.html">
+                                  <span>Spirometry</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" style="background-color: rgb(250, 231, 183);"><span >Clicking menu will reset values. Maybe right click new tab</span></a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="box">
+                    <div class="block">
+                        <p class="title">Sensitivity & Specificity</p>
+                        <p class="content">Use this table if you <strong class="hl">know the numbers of people </strong>(e.g. number of people who have the disease and how many tested positive). <br/> This table is <span class="hl">editable</span>, and will fill in data for you.</p>
+                    </div>
+                    <table class="table">
+                        <tbody>
+                            <th>
+                                <td></td>
+                                <td></td>
+                                <td colspan="2">Disease Results</td>
+                                <td></td>
+                            </th>
+                            <tr>
+                                <td rowspan="4">Test Results</td>
+                                <td></td>
+                                <td>(+)</td>
+                                <td>(-)</td>
+                                <td>Total</td>
+                            </tr>
+                            <tr>
+                                <td>(+)</td>
+                                <td style="background-color: #d9e1f2;"><input class="input" type="text" placeholder="True Positive" id="TruePos" onchange="calculateStats()"></td>
+                                <td style="background-color: #fff2cc;"><input class="input" type="text" placeholder="False Positive" id="FalsePos" onchange="calculateStats()"></td>
+                                <td><input class="input" type="text" placeholder="Test Positive" id="TestPos" onchange="calculateStats()"></td>
+                            </tr>
+                            <tr>
+                                <td>(-)</td>
+                                <td style="background-color: #fce4d6;"><input class="input" type="text" placeholder="False Negative" id="FalseNeg" onchange="calculateStats()"></td>
+                                <td style="background-color: #e2efda;"><input class="input" type="text" placeholder="True Negative" id="TrueNeg" onchange="calculateStats()"></td>
+                                <td><input class="input" type="text" placeholder="Test Negative" id="TestNeg" onchange="calculateStats()"></td>
+                            </tr>
+                            <tr>
+                                <td>Total</td>
+                                <td><input class="input" type="text" placeholder="Disease Positive" id="DisPos" onchange="calculateStats()"></td>
+                                <td><input class="input" type="text" placeholder="Disease Negative" id="DisNeg" onchange="calculateStats()"></td>
+                                <td><input class="input" type="text" placeholder="Total Population" id="PopTotal" onchange="calculateStats()"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <input type="button" value="Recalculate" class="button is-primary" onclick="calculateStats()">
+                </div>
+                <div class="columns">
+                <div class="column">
+                    <div class="box">
+                        <div><strong>Results</strong></div>
+                        <div class="block">
+                        <table class="table">
+                            <tbody>
+                            <tr>
+                                <td>PPV</td>
+                                <td id="PPVR">-</td>
+                                <td>% of people who test positive have the disease.</td>
+                            </tr>
+                            <tr>
+                                <td>NPV</td>
+                                <td id="NPVR">-</td>
+                                <td>% of people who test negative do <em>not</em> have the disease.</td>
+                            </tr>
+                            <tr>
+                                <td>Sensitivity</td>
+                                <td id="SensR">-</td>
+                                <td>% of people who have the disease test positive.</td>
+                            </tr>
+                            <tr>
+                                <td>Specificity</td>
+                                <td id="SpecR">-</td>
+                                <td>% of people who do <em>not</em> have the disease test negative</td>
+                            </tr>
+                            <tr>
+                                <td>Positive Likelyhood Ratio</td>
+                                <td id="PosLR">-</td>
+                                <td>Pretest probability in a baseline population of testing <em>positive</em>.</td>
+                            </tr>
+                            <tr>
+                                <td>Negative Likelyhood Ratio</td>
+                                <td id="NegLR">-</td>
+                                <td>Pretest probability in a baseline population of testing <em>negative</em>.</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                        <p>If some of these <span class="hl">values are "0"</span>, press the "Recalculate" button.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-three-fifths">
+                    <div class="siema box">
+                        <img src="images/stats-equations.png" alt="Stats stats-equations" width="400px">
+                        <img src="images/sensitivity explain.png" width="400px">
+                      </div>
+                      <p>
+                        <button class="button js-prev">⬅️</button>
+                        <button class="button js-next">➡️</button>
+                    </p>
+                      <script>
+                        var mySiema = new Siema();
+                        document.querySelector('.js-prev').addEventListener('click', function() {
+                            mySiema.prev()
+                        });
+                        document.querySelector('.js-next').addEventListener('click', function() {
+                            mySiema.next()
+                        });
+                    </script>
+                </div>
+                </div>
+                <div class="box">
+                    <strong>Disease Prevelence</strong>
+                    <p class="content">Use this if you know the <strong class="highlight" onmouseover="flag('PrevDisPrev')">prevelence</strong> of the disease and <strong class="hl">sensitivity + specificity</strong> of the test. If you don't know the population use 1000<br/>
+                    You need to fill in the <span class="highlight" onmouseover="flag('wbSens')">sensitivity</span> and <span class="highlight" onmouseover="flag('wbSpec')">specificity</span> cells in the <strong class="highlight" onmouseover="flag('workback')">Work Backwards</strong> section below. You do not need to fill the PPV/NPV sections. It will then push those results to the table above.</p>
+                    <table class="table" id="Prevelence">
+                        <tbody>
+                            <tr>
+                                <td>Disease +</td>
+                                <td>Disease -</td>
+                                <td>Population</td>
+                                <td>Prevelence (%)</td>
+                            </tr>
+                            <tr>
+                                <td bgcolor="#4472c4"><input type="text" class="input" placeholder="-" disabled id="PrevDisPos"></td>
+                                <td bgcolor="#ed7d31"><input type="text" class="input" placeholder="-" disabled id="PrevDisNeg"></td>
+                                <td bgcolor="#fc9"><input type="text" class="input" placeholder="-" id="PrevDisPop" onchange="calcPrev()"></td>
+                                <td bgcolor="#fc9"><input type="text" class="input" placeholder="-" id="PrevDisPrev" onchange="calcPrev()"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <strong>Test Proportion</strong>
+                    <p class="content">Use this if you know the proportion that <strong class="highlight" onmouseover="flag('PrevTestPrev')">tests positive</strong> to the disease and <strong class="hl">PPV + NPV</strong> of the test. If you don't know the population use 1000 <br/>
+                    You need to fill in the <span class="highlight" onmouseover="flag('wbNPV')">NPV</span> and <span class="highlight" onmouseover="flag('wbPPV')">PPV</span> cells in the <strong class="highlight" onmouseover="flag('workback')">Work Backwards</strong> section below. You do not need to fill the sensitivity/specificity sections. It will then push those results to the table above.</p>
+                    <table class="table" id="Proportion">
+                        <tbody>
+                            <tr>
+                                <td>Test +</td>
+                                <td>Test -</td>
+                                <td>Population</td>
+                                <td>Proportion positive (%)</td>
+                            </tr>
+                            <tr>
+                                <td bgcolor="#ffc000"><input type="text" class="input" placeholder="-" disabled id="PrevTestPos"></td>
+                                <td bgcolor="#70ad47"><input type="text" class="input" placeholder="-" disabled id="PrevTestNeg"></td>
+                                <td bgcolor="#fc9"><input type="text" class="input" placeholder="-" id="PrevTestPop" onchange="calcProp()"></td>
+                                <td bgcolor="#fc9"><input type="text" class="input" placeholder="-" id="PrevTestPrev" onchange="calcProp()"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="box" id="workback">
+                    <strong>Work Backwards</strong>
+                    <table class="table is-fullwidth">
+                        <tbody>
+                            <tr>
+                                <td>Sensitivity (%)</td>
+                                <td bgcolor="#fc9"><input type="text" class="input" placeholder="0" id="wbSens" onchange="workBackwards('sensitivity')"></td>
+                                <td  bgcolor="#d9e1f2"><input type="text" placeholder="-" class="input" disabled id="SwbTP"></td>
+                                <td bgcolor="#fce4d6"><input type="text" placeholder="-" class="input" disabled id="SwbFN"></td>
+                                <td>Column total= </td>
+                                <td bgcolor="#4472c4"><input type="text" placeholder="-" class="input" disabled id="wbSensTot"></td>
+                            </tr>
+                            <tr>
+                                <td>Specificity (%)</td>
+                                <td bgcolor="#fc9"><input type="text" class="input" placeholder="0" id="wbSpec" onchange="workBackwards('specificity')"></td>
+                                <td bgcolor="#e2efda"><input type="text" placeholder="-" class="input" disabled id="SwbTN"></td>
+                                <td bgcolor="#fff2cc"><input type="text" placeholder="-" class="input" disabled id="SwbFP"></td>
+                                <td>Column total= </td>
+                                <td bgcolor="#ed7d31"><input type="text" placeholder="-" class="input" disabled id="wbSpecTot"></td>
+                            </tr>
+                            <tr>
+                                <td>PPV (%)</td>
+                                <td bgcolor="#fc9"><input type="text" class="input" placeholder="0" id="wbPPV" onchange="workBackwards('ppv')"></td>
+                                <td bgcolor="#d9e1f2"><input type="text" placeholder="-" class="input" disabled id="PwbTP"></td>
+                                <td bgcolor="#fff2cc"><input type="text" placeholder="-" class="input" disabled id="PwbFP"></td>
+                                <td>Row total= </td>
+                                <td bgcolor="#ffc000"><input type="text" placeholder="-" class="input" disabled id="wbPPVTot"></td>
+                            </tr>
+                            <tr>
+                                <td>NPV (%)</td>
+                                <td bgcolor="#fc9"><input type="text" class="input" placeholder="0" id="wbNPV" onchange="workBackwards('npv')"></td>
+                                <td bgcolor="#e2efda"><input type="text" placeholder="-" class="input" disabled id="PwbTN"></td>
+                                <td bgcolor="#fce4d6"><input type="text" placeholder="-" class="input" disabled id="PwbFN"></td>
+                                <td>Row total= </td>
+                                <td bgcolor="#70ad47"><input type="text" placeholder="-" class="input" disabled id="wbNPVTot"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </body>
+</html>

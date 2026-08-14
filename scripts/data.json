@@ -1,0 +1,190 @@
+var BSA = {
+    "LFootB": {
+        "selected": false,
+        "value": 0,
+    },
+    "RFootB": {
+        "selected": false,
+        "value": 0,
+    },
+    "RShinB": {
+        "selected": false,
+        "value": 0,
+    },
+    "LShinB": {
+        "selected": false,
+        "value": 0,
+    },
+    "RButtock": {
+        "selected": false,
+        "value": 0,
+    },
+    "LButtock": {
+        "selected": false,
+        "value": 0,
+    },
+    "LThighB": {
+        "selected": false,
+        "value": 0,
+    },
+    "RThighB": {
+        "selected": false,
+        "value": 0,
+    },
+    "RHandB": {
+        "selected": false,
+        "value": 0,
+    },
+    "LHandB": {
+        "selected": false,
+        "value": 0,
+    },
+    "LLAB": {
+        "selected": false,
+        "value": 0,
+    },
+    "RLAB": {
+        "selected": false,
+        "value": 0,
+    },
+    "RUAB": {
+        "selected": false,
+        "value": 0,
+    },
+    "LUAB": {
+        "selected": false,
+        "value": 0,
+    },
+    "TorsoB": {
+        "selected": false,
+        "value": 0,
+    },
+    "NeckB": {
+        "selected": false,
+        "value": 0,
+    },
+    "HeadB": {
+        "selected": false,
+        "value": 0,
+    },
+    "Nads": {
+        "selected": false,
+        "value": 0,
+    },
+    "LFootF": {
+        "selected": false,
+        "value": 0,
+    },
+    "RFootF": {
+        "selected": false,
+        "value": 0,
+    },
+    "LShinF": {
+        "selected": false,
+        "value": 0,
+    },
+    "RShinF": {
+        "selected": false,
+        "value": 0,
+    },
+    "RThighF": {
+        "selected": false,
+        "value": 0,
+    },
+    "LThighF": {
+        "selected": false,
+        "value": 0,
+    },
+    "LHandF": {
+        "selected": false,
+        "value": 0,
+    },
+    "RHandF": {
+        "selected": false,
+        "value": 0,
+    },
+    "RLAF": {
+        "selected": false,
+        "value": 0,
+    },
+    "RUAF": {
+        "selected": false,
+        "value": 0,
+    },
+    "LLAF": {
+        "selected": false,
+        "value": 0,
+    },
+    "LUAF": {
+        "selected": false,
+        "value": 0,
+    },
+    "TorsoF": {
+        "selected": false,
+        "value": 0,
+    },
+    "NeckF": {
+        "selected": false,
+        "value": 0,
+    },
+    "HeadF": {
+        "selected": false,
+        "value": 0,
+    }
+}
+var Age = {
+    "Zero": {
+        "A": 9.5,
+        "B": 2.75,
+        "C": 2.5,
+    },
+    "One": {
+        "A": 8.5,
+        "B": 3.25,
+        "C": 2.5,
+    },
+    "Five": {
+        "A": 6.5,
+        "B": 4,
+        "C": 2.75,
+    },
+    "Ten": {
+        "A": 5.5,
+        "B": 4.25,
+        "C": 2.5,
+    },
+    "Teen": {
+        "A": 4.5,
+        "B": 4.5,
+        "C": 3,
+    },
+    "Adult": {
+        "A": 3.5,
+        "B": 4.75,
+        "C": 3.5,
+    }
+}
+var SpiroRef = {
+    "Adult": {
+        "FVC": 80,
+        "FEV": 80,
+        "Ratio": 70,
+    },
+    "Boy": {
+        "FVC": 80,
+        "FEV": 80,
+        "Ratio": 76,
+    },
+    "Girl": {
+        "FVC": 80,
+        "FEV": 80,
+        "Ratio": 78,
+    }
+}
+var SpiroOutput = {
+    "Normal": "This spirometry is normal",
+    "Obstructive": "This spirometry shows an obstructrive picture with FEV<sub>1</sub>/FVC being low and FVC being adequate",
+    "Restrictive": "This spirometry suggests a restrictive picture with FVC being low but FEV<sub>1</sub>/FVC being preserved. <strong class='hl'>NOTE however</strong> you need confirm total lung capacity (TLC) is reduced (&lt; 80% pred) with a box study to be sure about this. Otherwise if TLC is normal the spirometry is obstructive.",
+    "Mixed": "This spirometry could be mixed with both FVC and FEV<sub>1</sub>/FVC ratio being reduced. <strong class='hl'>NOTE however</strong> to be sure about this you need to do a box study, and prove that the total lung capacity is also reduced (&lt; 80% pred). If it's not reduced, then this is obstructive."
+}
+var TotalBSA = 0;

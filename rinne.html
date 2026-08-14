@@ -1,0 +1,95 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="css/bulma.css">
+        <link rel="stylesheet" href="css/ash.css">
+        <script src="scripts/script.js"></script>
+        <script src="scripts/siema.min.js"></script>
+    </head>
+    <body>
+        <section class="section">
+            <div class="container">
+                <div class="tabs is-toggle is-toggle-rounded">
+                    <ul>
+                        <li>
+                            <a href="index.html">
+                                <span>Statistics</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="bloodgas.html">
+                                <span>Blood Gas Analysis</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="risks.html">
+                                <span>Statistical risks</span>
+                            </a>
+                        </li>
+                        <li class="is-active">
+                            <a href="rinne.html">
+                                <span>Weber & Rinne</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="fluids.html">
+                                  <span>Fluids</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="spiro.html">
+                                  <span>Spirometry</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" style="background-color: rgb(250, 231, 183);"><span >Clicking menu will reset values. Maybe right click new tab</span></a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="box">
+                    <div class="block">
+                        <strong>Weber</strong>
+                        <p>Which side does the patient hear better?</p>
+                        <div class="select is-rounded">
+                            <select name="weber" id="weber">
+                                <option value="webright">Right</option>
+                                <option value="webcentre">Centre</option>
+                                <option value="webleft">Left</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="block">
+                        <strong>Right ear Rinne test</strong>
+                        <p>Test on bone until extinct, can the patient hear when tuning fork held at EAM? <b>(Air > Bone)</b>, or not <b>(Bone > Air)</b></p>
+                        <div class="select is-rounded">
+                            <select name="RRinne" id="RRinne">
+                                <option value="RRAir">Air > Bone</option>
+                                <option value="RRBone">Bone > Air</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="block">
+                        <strong>Left ear Rinne test</strong>
+                        <p>Test on bone until extinct, can the patient hear when tuning fork held at EAM? <b>(Air > Bone)</b>, or not <b>(Bone > Air)</b></p>
+                        <div class="select is-rounded">
+                            <select name="LRinne" id="LRinne">
+                                <option value="LRAir">Air > Bone</option>
+                                <option value="LRBone">Bone > Air</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="block">
+                        <button class="button is-success" onclick="weberRinne()">Calculate</button>
+                    </div>
+                    <div class="tile is-parent">
+                        <article class="tile is-child notification is-success is-light">
+                            <p class="title">Result:</p>
+                            <p class="subtitle" id="result">Hit calculate</p>
+                        </articleS>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </body>
+</html>

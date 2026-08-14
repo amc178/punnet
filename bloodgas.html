@@ -1,0 +1,174 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="css/bulma.css">
+        <link rel="stylesheet" href="css/ash.css">
+        <script src="scripts/script.js"></script>
+    </head>
+    <body>
+        <section class="section">
+            <div class="container">
+                <div class="tabs is-toggle is-toggle-rounded">
+                    <ul>
+                        <li>
+                            <a href="index.html">
+                                <span>Statistics</span>
+                            </a>
+                        </li>
+                        <li class="is-active">
+                            <a href="bloodgas.html">
+                                <span>Blood Gas Analysis</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="risks.html">
+                                <span>Statistical risks</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="rinne.html">
+                                <span>Weber & Rinne</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="fluids.html">
+                                  <span>Fluids</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="spiro.html">
+                                  <span>Spirometry</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" style="background-color: rgb(250, 231, 183);"><span >Clicking menu will reset values. Maybe right click new tab</span></a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="box rotate-me">
+                    <table class="table">
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <strong>pH Test</strong>
+                                </td>
+                                <td>
+                                    <strong>CO2</strong>
+                                </td>
+                                <td>
+                                    <strong>HCO3</strong>
+                                </td>
+                                <td>
+                                    Compensation?
+                                </td>
+                            </tr>
+                            <tr class="rotated">
+                                <td>
+                                    <input type="text" class="input" id="pH" placeholder="7.40" onchange="calculateAcidBase()">
+                                </td>
+                                <td>
+                                    <input type="text" class="input" id="CO2" placeholder="40" onchange="calculateAcidBase()">
+                                </td>
+                                <td>
+                                    <input type="text" class="input" id="HCO3" placeholder="24" onchange="calculateAcidBase()">
+                                </td>
+                                <td>
+                                    <input type="text" class="input" id="comp" disabled placeholder="-">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td id="phLevel">
+                                    -
+                                </td>
+                                <td id="CO2Level">
+                                    -
+                                </td>
+                                <td id="HCO3Level">
+                                    -
+                                </td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    7.35 - 7.45
+                                </td>
+                                <td>
+                                    35 - 45
+                                </td>
+                                <td>
+                                    22 - 26
+                                </td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <article class="message">
+                        <div class="message-body" id="message-out">
+                            Please fill in the fields above.
+                        </div>
+                    </article>
+                </div>
+                <div class="box">
+                    <strong>kPa to mmHg Converter</strong>
+                    <table class="table">
+                        <tbody>
+                            <tr>
+                                <td>kPa</td>
+                                <td>mmHg</td>
+                            </tr>
+                            <tr>
+                                <td><input type="text" class="input" id="kPa" onchange="kPAtommHg('1')"></td>
+                                <td><input type="text" class="input" id="mmHg" onchange="kPAtommHg('0')"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="box">
+                    <img src="images/aniongap.png" alt="Anion Gap Calculation ">
+                    <table class="table">
+                        <tr>
+                            <td><strong>Na</strong></td>
+                            <td><strong>Cl</strong></td>
+                            <td><strong>HCO3</strong></td>
+                        </tr>
+                        <tr>
+                            <td><input type="text" class="input" id="Na" placeholder="133-146 mmol/L" onchange="anionGap()"></td>
+                            <td><input type="text" class="input" id="Cl" placeholder="98-106 mmol/L" onchange="anionGap()"></td>
+                            <td><input type="text" class="input" id="HCO3-AG" placeholder="22-26 mmol/L" onchange="anionGap()"></td>
+                        </tr>
+                        <tr>
+                            <td>Anion Gap: </td>
+                            <td><input type="text" class="input" id="AG" disabled></td>
+                            <td>Normal Range: 4-12</td>
+                        </tr>
+                    </table>
+                    <img src="images/aniongap2.png" alt="Anion Gap Calculation ">
+                    <table class="table">
+                        <tr>
+                            <td><strong>Na</strong></td>
+                            <td><strong>K</strong></td>
+                            <td><strong>Cl</strong></td>
+                            <td><strong>HCO3</strong></td>
+                        </tr>
+                        <tr>
+                            <td><input type="text" class="input" id="Na2" placeholder="133-146 mmol/L" onchange="anionGap2()"></td>
+                            <td><input type="text" class="input" id="K2" placeholder="3.5-5.3 mmol/L" onchange="anionGap2()"></td>
+                            <td><input type="text" class="input" id="Cl2" placeholder="98-106 mmol/L" onchange="anionGap2()"></td>
+                            <td><input type="text" class="input" id="HCO3-AG2" placeholder="22-26 mmol/L" onchange="anionGap2()"></td>
+                        </tr>
+                        <tr>
+                            <td>Anion Gap: </td>
+                            <td><input type="text" class="input" id="AG2" disabled></td>
+                            <td>Normal Range: 8-16</td>
+                        </tr>
+                    </table>
+                    <a href="https://www.rcpa.edu.au/Manuals/RCPA-Manual/Pathology-Tests/A/Anion-gap">Reference</a>
+                </div>
+                <div class="box">
+                    <img src="images/LIV AG.jpeg" alt="High AG Met. acidosis">
+                </div>
+            </div>
+        </section>
+    </body>
+</html>

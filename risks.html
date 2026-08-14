@@ -1,0 +1,129 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="css/bulma.css">
+        <link rel="stylesheet" href="css/ash.css">
+        <script src="scripts/script.js"></script>
+    </head>
+    <body>
+        <section class="section">
+            <div class="container">
+                <div class="tabs is-toggle is-toggle-rounded">
+                    <ul>
+                        <li>
+                            <a href="index.html">
+                                <span>Statistics</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="bloodgas.html">
+                                <span>Blood Gas Analysis</span>
+                            </a>
+                        </li>
+                        <li class="is-active">
+                            <a href="risks.html">
+                                <span>Statistical risks</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="rinne.html">
+                                <span>Weber & Rinne</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="fluids.html">
+                                  <span>Fluids</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="spiro.html">
+                                  <span>Spirometry</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" style="background-color: rgb(250, 231, 183);"><span >Clicking menu will reset values. Maybe right click new tab</span></a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="box">
+                    <strong>Percent to decimal converter</strong>
+                    <table class="table">
+                        <tbody>
+                            <tr>
+                                <td>Percent (%)</td>
+                                <td>Decimal</td>
+                            </tr>
+                            <tr>
+                                <td><input type="text" class="input" placeholder="30" id="percent" onchange="DecToPerc('0')"></td>
+                                <td><input type="text" class="input" placeholder="0.3" id="decimal" onchange="DecToPerc('1')"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="box">
+                    <strong>Risk Calculator</strong>
+                    <p>This calculates risk for you to use down below. It is a <span class="hl">two step process</span>. You first need to calculate the baseline risk (i.e. placebo), use the send to placebo button. Then calculate the treatment risk, and use the send to treatment button.</p>
+                    <table class="table">
+                        <tbody>
+                            <tr>
+                                <td>Affected population</td>
+                                <td>Unaffected population</td>
+                                <td>Total Population</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td><input type="text" class="input" placeholder="-" id="PopDis" onchange="RiskCalc()"></td>
+                                <td><input type="text" class="input" placeholder="-" id="PopCure" onchange="RiskCalc()"></td>
+                                <td><input type="text" class="input" Placeholder="-" id="PopTot" onchange="RiskCalc()"></td>
+                                <td><button class="button is-success" onclick="RiskCalcSum()">Calculate</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table">
+                        <tbody>
+                            <tr>
+                                <td>Risk:</td>
+                                <td><input type="text" class="input" disabled="true" id="result"></td>
+                                <td><button class="button is-success" onclick="fillRisk('1')">Send to Treatment</button></td>
+                                <td><button class="button is-success" onclick="fillRisk('0')">Send to Placebo</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="box">
+                    <strong>Risk reduction and NNTT</strong>
+                    <table class="table">
+                        <tbody>
+                            <tr>
+                                <td>Risk <em>with no</em> treatment</td>
+                                <td><input type="text" class="input" id="NoTxR" placeholder="As as decimal" onchange="calculateRisk()"></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>Risk <em>with</em> treatment</td>
+                                <td><input type="text" class="input" id="TxR" placeholder="As as decimal" onchange="calculateRisk()"></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>Absolute risk reduction</td>
+                                <td><input type="text" class="input" id="ARR" ></td>
+                                <td>Subtraction of one risk from the other. Absolute means always positive. Mainly useful to calculate NNTT. E.g. : risk of badness without treatment is 2%, and that falls with treatment to 1%, then the ARR is 1% (or 0.01)</td>
+                            </tr>
+                            <tr>
+                                <td>Relative risk reduction <strong>%</strong></td>
+                                <td><input type="text" class="input" id="RRR"></td>
+                                <td>Relative risk is good for comparing rare outcomes. In the above example, your risk is halved if you take the treatment (2% → 1%)</td>
+                            </tr>
+                            <tr>
+                                <td>Number needed to treat</td>
+                                <td><input type="text" class="input" id="NNTT"></td>
+                                <td>How many people do you need to treat to save 1 person from badness. </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </body>
+</html>

@@ -1,0 +1,157 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="css/bulma.css">
+        <link rel="stylesheet" href="css/ash.css">
+        <script src="scripts/data.json"></script>
+        <script src="scripts/script.js"></script>
+    </head>
+    <body>
+        <section class="section">
+            <div class="container">
+                <div class="tabs is-toggle is-toggle-rounded">
+                    <ul>
+                        <li>
+                            <a href="index.html">
+                                <span>Statistics</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="bloodgas.html">
+                                <span>Blood Gas Analysis</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="risks.html">
+                                <span>Statistical risks</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="rinne.html">
+                                <span>Weber & Rinne</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="fluids.html">
+                                  <span>Fluids</span>
+                            </a>
+                        </li>
+                        <li class="is-active">
+                            <a href="spiro.html">
+                                  <span>Spirometry</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" style="background-color: rgb(250, 231, 183);"><span >Clicking menu will reset values. Maybe right click new tab</span></a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="box">
+                    <strong>Abnormal values</strong>
+                    <table class="table">
+                        <tbody>
+                            <tr>
+                                <td>Measure</td>
+                                <td class="sprB">Boys</td>
+                                <td class="sprG">Girls</td>
+                                <td class="sprA">Adults</td>
+                            </tr>
+                            <tr>
+                                <td>FVC - Forced Vital Capacity</td>
+                                <td class="sprB">&lt; 80%</td>
+                                <td class="sprG">&lt; 80%</td>
+                                <td class="sprA">&lt; 80%</td>
+                            </tr>
+                            <tr>
+                                <td>FEV<sub>1</sub> - Forced Expiratory Volume 1 sec</td>
+                                <td class="sprB">&lt; 80%</td>
+                                <td class="sprG">&lt; 80%</td>
+                                <td class="sprA">&lt; 80%</td>
+                            </tr>
+                            <tr>
+                                <td>FEV<sub>1</sub>/FVC</td>
+                                <td class="sprB">&lt; 76%</td>
+                                <td class="sprG">&lt; 78%</td>
+                                <td class="sprA">&lt; 70%</td>
+                            </tr>
+                            <tr>
+                                <td>TLC - Total Lung Capacity</td>
+                                <td class="sprB">&lt; 80%</td>
+                                <td class="sprG">&lt; 80%</td>
+                                <td class="sprA">&lt; 80%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="box">
+                    <strong>Spirometry Interpeter</strong>
+                    <p>This interprets spirometry values based on demographics. This expects values as a <span class="hl">percentage or predicted.</span> If you don't have that use the calculator below. <br/>
+                    <strong>Always use the <span class="hl">actual</span> value of FEV<sub>1</sub>/FVC.</strong> <span class="hl">Do not use</span> percent of predicted for this.</p>
+                    <table class="table">
+                        <tbody>
+                            <tr>
+                                <td>Demographic</td>
+                                <td>FVC (% predicted)</td>
+                                <td>FEV<sub>1</sub> (% predicted)</td>
+                                <td>FEV<sub>1</sub>/FVC</td>
+                            </tr>
+                            <tr>
+                                <td><div class="select is-rounded">
+                                    <select name="SpiroDemo" id="SpiroDemo" onchange="SpiroDemo();">
+                                        <option value="Adult">Adult</option>
+                                        <option value="Boy">Boy</option>
+                                        <option value="Girl">Girl</option>
+                                    </select>
+                                </div></td>
+                                <td><input type="text" class="input" placeholder="-" id="FVC" onchange="SpiroCalc()"></td>
+                                <td><input type="text" class="input" Placeholder="Not required" disabled="true" id="FEV1"></td>
+                                <td><input type="text" class="input" Placeholder="-" id="FEVRatio" onchange="SpiroCalc()"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <strong>Predicted Percent Calculator</strong>
+                    <p>If they give you and actual and predicted value, rather than a calculated percent.</p>
+                    <table class="table">
+                        <tbody>
+                            <tr>
+                                <td>Patient Actual</td>
+                                <td>Predicted</td>
+                                <td>Percent predicted</td>
+                            </tr>
+                            <tr>
+                                <td><input type="text" class="input" id="SpAct" onchange="PredCalc();"></td>
+                                <td><input type="text" class="input"id="SpPred" onchange="PredCalc();"></td>
+                                <td><input type="text" class="input" disabled="true" id="SpPerPred"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <strong>FEV<sub>1</sub>/FVC ratio calculator</strong>
+                    <p>If they give you FVC/FEV<sub>1</sub> values in L, and don't give you a nicely calculated ratio</p>
+                    <table class="table">
+                        <tbody>
+                            <tr>
+                                <td>FVC</td>
+                                <td>FEV<sub>1</sub></td>
+                                <td>FEV<sub>1</sub>/FVC</td>
+                            </tr>
+                            <tr>
+                                <td><input type="text" class="input" id="FVCL" onchange="RatioCalc();"></td>
+                                <td><input type="text" class="input"id="FEVL" onchange="RatioCalc();"></td>
+                                <td><input type="text" class="input" disabled="true" id="FEVRResult"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="box">
+                    <article class="tile is-child notification is-success is-light">
+                    <strong>Interpretation</strong>
+                    <p id="SpiroResult"></p>
+                </article>
+                <img src="images/spirometry.svg" alt="Spirometry interpretation flowchart.">
+                </div>
+            </div>
+        </section>
+    </body>
+</html>
+       

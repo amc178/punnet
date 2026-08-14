@@ -1,0 +1,110 @@
+@media not all and (min-resolution:.001dpcm) { @supports (-webkit-appearance:none) and (stroke-color:transparent) {
+     .highlight { 
+        display:inline-block;
+        background-color:rgba(255, 204, 153, 0.521); 
+    } 
+    .hl {
+        display:inline-block;
+        background-color:#33ff006c;
+    }
+} }
+@media screen and (max-width: 600px) {
+    .rotate-me input{
+transform: rotate(45deg);
+    }
+    .rotated {
+        height:40px;
+    }
+}
+body {
+    background-color: #eef1ed;
+}
+.tabs li a {
+    background: #ffffff6d;
+    backdrop-filter: blur(2px);
+    box-shadow: 10px, 10px;
+}
+.box {
+    background: #ffffffa8;
+    backdrop-filter: blur(2px);
+}
+@keyframes select {
+    from {fill: #ff6600;}
+    to {fill: #33ff00;}
+  }
+  @keyframes flag {
+    0% {background-color: #fff;}
+    20% {background-color: #92f479;}
+    100% {background-color: #fff;}
+  }
+.colour {
+    display:inline;
+    opacity:0.1;
+    fill:#ff6600;
+    stroke:#000000;
+    stroke-width:0.494758;
+    stroke-opacity:1
+}
+.colour:hover {
+    display:inline;
+    opacity: 0.8;
+    fill:#ff6600;
+    stroke:#000000;
+    stroke-width:0.494758;
+    stroke-opacity:1;
+
+}
+.colour-sel {
+    display:inline;
+    opacity:0.8;
+    stroke:#000000;
+    stroke-width:0.494758;
+    stroke-opacity:1;
+    animation-name: select;
+    animation-duration:0.2s;
+    fill: #33ff00;
+}
+.highlight {
+    position: relative;
+    display:inline-block;
+    background-color:rgba(255, 204, 153, 0.521); 
+}
+
+.highlight::before {
+    /* Highlight color */
+    background-color: #fc9;
+
+    content: "";
+    position: absolute;
+    width: calc(100% + 4px);
+    height: 60%;
+    left: -2px;
+    bottom: 0;
+    z-index: -1;
+    transform: rotate(-2deg);
+}
+.hl {
+    position: relative;
+    display:inline-block;
+    background-color:#33ff006c;
+}
+.hl::before {
+    /* Highlight color */
+    background-color: #33ff005f;
+
+    content: "";
+    position: absolute;
+    width: calc(100% + 4px);
+    height: 60%;
+    left: -2px;
+    bottom: 0;
+    z-index: -1;
+    transform: rotate(-2deg);
+}
+.flag {
+    animation-name: flag;
+    animation-duration: 1s;
+}
+.sprA {
+    background-color: #b7ffa5;
+}
